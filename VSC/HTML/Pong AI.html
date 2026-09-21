@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pong AI</title>
+</head>
+<body>
+    
+</body>
+</html>
+<canvas
+  id="ca"
+  width="720"
+  height="480"
+  style="background-color: black"
+></canvas>
+<script>
+  let ctx = ca.getContext("2d");
+  let p1 = 200;
+  let p2 = 200;
+  let key = {};
+  let ball = {
+    x: 360,
+    y: 240,
+    speedX: 3,
+    speedY: 0,
+  };
+  let aiSpeed = 2;
+
+  document.addEventListener("keydown", (e) => (key[e.keyCode] = true));
+  document.addEventListener("keyup", (e) => (key[e.keyCode] = false));
+  draw();
+  setInterval(loop, 1000 / 60);
+
+  function draw() {
+    ctx.fillStyle = "black";
+    ctx.fillRect(0, 0, 720, 480);
+    ctx.fillStyle = "white";
+    ctx.fillRect(10, p1, 10, 80);
+    ctx.fillRect(700, p2, 10, 80);
+    ctx.fillRect(ball.x, ball.y, 10, 10);
+    requestAnimationFrame(draw);
+  }
+
+  function loop() {
+    if (key[38]) {
+      p2 = Math.max(p2 - 5, 0);
+    }
+
+    if (key[40]) {
+      p2 = Math.min(p2 + 5, 400);
+    }
+
+    // Simple AI for player 1 (computer)
+    if (ball.speedX < 0) {
+      if (ball.y < p1 + 40) {
+        p1 = Math.max(p1 - aiSpeed, 0);
+      } else if (ball.y > p1 + 40) {
+        p1 = Math.min(p1 + aiSpeed, 400);
+      }
+    }
+
+    ball.x = ball.x + ball.speedX;
+    ball.y = ball.y + ball.speedY;
+
+    if (ball.x < 20 || ball.x > 690) {
+      if (ball.y > p1 && ball.y < p1 + 80 && ball.speedX < 0) {
+        ball.speedX = -ball.speedX;
+        ball.speedY = (ball.y - p1 - 40) * 0.1;
+      }
+
+      if (ball.y > p2 && ball.y < p2 + 80 && ball.speedX > 0) {
+        ball.speedX = -ball.speedX;
+        ball.speedY = (ball.y - p2 - 40) * 0.1;
+      }
+    }
+
+    if (ball.y < 0 || ball.y > 470) {
+      ball.speedY = -ball.speedY;
+    }
+
+    if (ball.x < 0 || ball.x > 720) {
+      ball = {
+        x: 360,
+        y: 240,
+        speedX: ball.speedX < 0 ? 3 : -3,
+        speedY: 0,
+      };
+    }
+  }
+</script>
