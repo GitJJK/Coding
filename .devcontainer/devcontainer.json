@@ -1,0 +1,21 @@
+{
+  "name": "Java (Schule)",
+  "image": "mcr.microsoft.com/devcontainers/java:3-25-trixie",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": { "version": "none", "installMaven": "true" },
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": { "6080": { "label": "Java-Fenster (Desktop)" } },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "MS-CEINTL.vscode-language-pack-de",
+        "vscjava.vscode-java-pack",
+        "alexcvzz.vscode-sqlite",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y sqlite3 libgtk-3-0t64"
+}
